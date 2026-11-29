@@ -1,11 +1,12 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-int lowerBound(vector<int>&arr,int n){
+int lowerBound(vector<int>&arr,int n,int k){
     int low = 0;
     int high = n-1;
     int ans = n;
     while(low<=high){
-
+        int mid = (low+high)/2;
+        if(arr[mid]>=k)
     }
 }
