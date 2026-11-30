@@ -1,5 +1,5 @@
 package BinarySearch.UpperBound;
-
+import java.util.*;
 public class Main {
     public static int upperBound(int[]arr,int n,int k){
         int low = 0;
