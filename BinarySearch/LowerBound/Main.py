@@ -11,3 +11,9 @@ def lower_bound(arr,target):
         else:
             low = mid+1
     return ans
+
+n = int(input())
+arr = list(map(int,input().split()))
+k = int(input())
+ans = lower_bound(arr,k)
+print(ans)
