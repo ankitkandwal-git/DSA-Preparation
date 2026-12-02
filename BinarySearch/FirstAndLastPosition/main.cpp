@@ -36,5 +36,28 @@ int lastOccur(vector<int>&arr,int k){
         }
         else low = mid+1;
     }
-    return ans;
+    return last;
+}
+
+int main(){
+    int n;
+    cout<<"Enter the size of the array: ";
+    cin>>n;
+    vector<int>arr(n);
+    cout<<"Enter the elements of the array: ";
+    for(int i=0;i<n;i++){
+        cin>>arr[i];
+    }
+    int k;
+    cout<<"Enter the element to search: ";
+    cin>>k;
+    int first = firstOccur(arr,k);
+    int last = lastOccur(arr,k);
+    if(first==-1){
+        cout<<"Element not found"<<endl;
+    }
+    else{
+        cout<<"First occurrence: "<<first<<endl;
+        cout<<"Last occurrence: "<<last<<endl;
+    }
 }
