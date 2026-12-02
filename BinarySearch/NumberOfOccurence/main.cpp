@@ -47,5 +47,18 @@ int NumberOfOccur(vector<int>&arr,int k){
     }
 }
 int main(){
-    
+    int n;
+    cout<<"Enter the size of array: ";
+    cin>>n;
+    vector<int>arr(n);
+    cout<<"Enter the elements of array: ";
+    for(int i=0;i<n;i++){
+        cin>>arr[i];
+    }
+    int k;
+    cout<<"Enter the element to find its occurence: ";
+    cin>>k;
+    int ans = NumberOfOccur(arr,k); 
+    cout<<"Number of occurrences: "<<ans<<endl;
+    return 0;
 }
