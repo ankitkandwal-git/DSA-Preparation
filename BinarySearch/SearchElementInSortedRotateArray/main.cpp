@@ -26,3 +26,25 @@ int rotate(vector<int>&arr,int n,int k){
     }
     return -1;
 }
+
+int main(){
+    int n;
+    cout<<"Enter the size of the array: ";
+    cin>>n;
+    vector<int>arr(n);
+    cout<<"Enter the elements of the array: ";
+    for(int i=0;i<n;i++){
+        cin>>arr[i];
+    }
+    int k;
+    cout<<"Enter the element to search: ";
+    cin>>k;
+    int result = rotate(arr, n, k);
+    if(result == -1){
+        cout<<"Element not found"<<endl;
+    }
+    else{
+        cout<<"Element found at index "<<result<<endl;
+    }
+    return 0;
+}
