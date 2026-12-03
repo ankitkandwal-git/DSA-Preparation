@@ -17,7 +17,7 @@ int rotate(vector<int>&arr,int n,int k){
         }
         else if(arr[low]<=arr[mid]){
             if(arr[low]<=k && k<=arr[mid]){
-                high = mid+1;
+                high = mid-1;
             }
             else {
                 low = mid+1;
