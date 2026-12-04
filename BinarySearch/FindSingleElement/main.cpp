@@ -28,5 +28,7 @@ int main(){
     vector<int>arr(n);
     cout<<"Enter the element in arr: ";
     for(int i=0;i<n;i++) cin>>arr[i];
-    
+    int result = findSingleElement(arr,n);
+    cout<<result<<endl;
+    return 0;
 }
