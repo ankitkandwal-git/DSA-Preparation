@@ -13,9 +13,9 @@ int peakElement(vector<int>&arr,int n){
             return mid;
         }
         else if(arr[mid]>arr[mid-1]){
-            high = mid-1;
+            low = mid+1;
         }
-        else low = mid+1;
+        else high = mid-1;
     }
     return -1;
 }
