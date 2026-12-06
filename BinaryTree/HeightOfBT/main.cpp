@@ -19,3 +19,11 @@ int heightBT(Node* root){
     int right_height = heightBT(root->right);
     return 1+max(left_height,right_height);
 }
+
+int main(){
+    int n;
+    cout<<"Enter the number of nodes in the binary tree: ";
+    cin>>n;
+    Node* root = NULL;
+    
+}
