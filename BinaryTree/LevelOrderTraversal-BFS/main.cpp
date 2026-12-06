@@ -15,7 +15,8 @@ class Node{
 
 vector<int>levelOrderTraversal(Node* root){
     queue<Node*>q;
-    if(root==NULL) return NULL;
-    q.push(root);
     vector<int>ans;
+    if(root==NULL) return ans;
+    q.push(root);
+    
 }
