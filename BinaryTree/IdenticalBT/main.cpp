@@ -22,15 +22,72 @@ bool identicalBT(Node* root1,Node* root2){
 }
 
 int main(){
-    int n1,n2;
-    cout<<"Enter the number of nodes in first tree: ";
-    cin>>n1;
-    cout<<"Enter the number of nodes in second tree: ";
-    cin>>n2;
-    Node* root1 = new Node(1);
-    Node* root2 = new Node(1);
-    bool result = identicalBT(root1, root2);
-    if(result) cout<<"Trees are identical"<<endl;
-    else cout<<"Trees are not identical"<<endl;
-    return 0;
+    int m,n;
+    cin>>m>>n;
+    Node* root1 = NULL;
+    Node* root2 = NULL;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        if(root1 == NULL){
+            root1 = new Node(x);
+        }
+        else{
+            Node* temp = root1;
+            while(temp){
+                if(x < temp->data){
+                    if(temp->left == NULL){
+                        temp->left = new Node(x);
+                        break;
+                    }
+                    else{
+                        temp = temp->left;
+                    }
+                }
+                else{
+                    if(temp->right == NULL){
+                        temp->right = new Node(x);
+                        break;
+                    }
+                    else{
+                        temp = temp->right;
+                    }
+                }
+            }
+
+        }
+    }
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        if(root2 == NULL){
+            root2 = new Node(x);
+        }
+        else{
+            Node* temp = root2;
+            while(temp){
+                if(x < temp->data){
+                    if(temp->left == NULL){
+                        temp->left = new Node(x);
+                        break;
+                    }
+                    else{
+                        temp = temp->left;
+                    }
+                }
+                else{
+                    if(temp->right == NULL){
+                        temp->right = new Node(x);
+                        break;
+                    }
+                    else{
+                        temp = temp->right;
+                    }
+                }
+            }
+            
+        }
+    }
+    bool result = identicalBT(root1,root2);
+    cout<< std::boolalpha << result<<endl;
 }
