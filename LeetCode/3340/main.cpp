@@ -18,3 +18,12 @@ bool isBalanced(string num){
     }
     return odd == even;
 }
+
+int main(){
+    string n;
+    cout<<"Enter the string of digits: ";
+    cin>>n;
+    if(isBalanced(n)) cout<<"The string is balanced"<<endl;
+    else cout<<"The string is not balanced"<<endl;
+    return 0;
+}
