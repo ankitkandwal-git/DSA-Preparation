@@ -15,9 +15,20 @@ class Node{
 
 int countFamilyMember(Node* root){
     if(root==NULL) return 0;
-    int left = countFamilyMember(root->left);
-    int right = countFamilyMember(root->right);
-    return 1+(left+right);
+    int leftCount=0;
+    int rightCount=0;
+    Node* left=root;
+    Node* right=root;
+    while(left!=NULL){
+        leftCount++;
+        left = left->left;
+    }
+    while(right!=NULL){
+        rightCount++;
+        right = right->right;
+    }
+    if(leftCount==rightCount) return (1<<leftCount)-1;
+    return 1+countFamilyMember(root->left) + countFamilyMember(root->right);
 }
 
 int main(){
