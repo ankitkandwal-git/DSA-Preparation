@@ -27,37 +27,43 @@ int sumOfNumber(Node* root){
     }
     return currentSum;
 }
-int main(){
+int main() {
     int n;
-    cout<<"Enter the size of total nodes in BT: ";
-    cin>>n;
+    cout << "Enter the size of total nodes in BT: ";
+    cin >> n;
+
     Node* root = NULL;
-    cout<<"Enter the the nodes in BT: ";
-    for(int i=0;i<n;i++){
+    cout << "Enter the nodes in BT: ";
+    for (int i = 0; i < n; i++) {
         int x;
-        cin>>x;
-        if(root==NULL) new Node(x);
-        else{
-            queue<Node*>q;
+        cin >> x;
+        if (root == NULL) {
+            root = new Node(x);
+        } else {
+            queue<Node*> q;
             q.push(root);
-            while(!q.empty()){
+            while (!q.empty()) {
                 Node* temp = q.front();
                 q.pop();
-                if(temp->left!=NULL){
+
+                if (temp->left == NULL) {
                     temp->left = new Node(x);
                     break;
+                } else {
+                    q.push(temp->left);
                 }
-                else q.push(temp->left);
-                if(temp->right==NULL){
+
+                if (temp->right == NULL) {
                     temp->right = new Node(x);
                     break;
-                }else{
+                } else {
                     q.push(temp->right);
                 }
             }
         }
     }
+
     int result = sumOfNumber(root);
-    cout<<result<<endl;
+    cout << result << endl;
     return 0;
 }
