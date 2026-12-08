@@ -37,7 +37,21 @@ int main(){
             while(!q.empty()){
                 Node* temp = q.front();
                 q.pop();
+                if(temp->left==NULL){
+                    temp->left = new Node(x);
+                    break;
+                }
+                else q.push(temp->left);
+                if(temp->right==NULL){
+                    temp->right = new Node(x);
+                    break;
+                }else{
+                    q.push(temp->right);
+                }
             }
         }
     }
+    int count = countFamilyMember(root);
+    cout<<"Total number of family members in the binary tree is: "<<count<<endl;
+    return 0;
 }
