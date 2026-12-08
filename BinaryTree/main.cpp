@@ -43,8 +43,21 @@ int main(){
             while(!q.empty()){
                 Node* temp = q.front();
                 q.pop();
-                
+                if(temp->left!=NULL){
+                    temp->left = new Node(x);
+                    break;
+                }
+                else q.push(temp->left);
+                if(temp->right==NULL){
+                    temp->right = new Node(x);
+                    break;
+                }else{
+                    q.push(temp->right);
+                }
             }
         }
     }
+    int result = sumOfNumber(root);
+    cout<<result<<endl;
+    return 0;
 }
