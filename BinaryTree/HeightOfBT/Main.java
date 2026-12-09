@@ -2,7 +2,7 @@ package HeightOfBT.BinaryTree;
 import java.util.*;
 
 class Node{
-    public:
+    public
     int data;
     Node left;
     Node right;
@@ -11,4 +11,5 @@ class Node{
         left = null;
         right = null;
     }
-}
+};
+
