@@ -22,3 +22,39 @@ int maxPathSum(Node* root,int &ans){
     ans = max(ans,left+right);
     return root->data + max(left,right);
 }
+
+int main(){
+    int n;
+    cout<<"Enter the number of nodes in the binary tree: ";
+    cin>>n;
+    Node* root = NULL;
+    cout<<"Enter the values of the nodes in level order (use -1 for NULL): ";
+    queue<Node*> q;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        if(x==-1){
+            if(!q.empty()){
+                q.pop();
+            }
+            continue;
+        }
+        Node* newNode = new Node(x);
+        if(root==NULL){
+            root = newNode;
+        }else{
+            Node* parent = q.front();
+            if(parent->left==NULL){
+                parent->left = newNode;
+            }else{
+                parent->right = newNode;
+                q.pop();
+            }
+        }
+        q.push(newNode);
+    }
+    int ans = INT_MIN;
+    maxPathSum(root,ans);
+    cout<<"Maximum path sum: "<<ans<<endl;
+    return 0;
+}
