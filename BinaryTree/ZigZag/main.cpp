@@ -30,6 +30,10 @@ vector<vector<int>>ZigZag(Node* root){
             int index;
             if(flag==true) index=i;
             else index = len-i-1;
+            temp[index] = cur->data;
         }
+        ans.push_back(temp);
+        flag != flag;
     }
+    return ans;
 }
