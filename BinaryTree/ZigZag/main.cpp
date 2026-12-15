@@ -37,3 +37,49 @@ vector<vector<int>>ZigZag(Node* root){
     }
     return ans;
 }
+
+int main(){
+    int n;
+    cout<<"Enter the number of nodes in the binary tree: ";
+    cin>>n;
+    Node* root = NULL;
+    cout<<"Enter the values of the nodes in level order (use -1 for NULL): ";
+    for(int i=0;i<n;i++){   
+        int x;
+        cin>>x;
+        if(x==-1) continue;
+        if(root==NULL){
+            root = new Node(x);
+            continue;
+        }
+        queue<Node*>q;
+        q.push(root);
+        while(!q.empty()){
+            Node* cur = q.front();
+            q.pop();
+            if(cur->left==NULL){
+                cur->left = new Node(x);
+                break;
+            }
+            else{
+                q.push(cur->left);
+            }
+            if(cur->right==NULL){
+                cur->right = new Node(x);
+                break;
+            }
+            else{
+                q.push(cur->right);
+            }
+        }
+    }
+    vector<vector<int>> result = ZigZag(root);
+    cout<<"ZigZag traversal: "<<endl;
+    for(const auto& level : result){
+        for(int val : level){
+            cout<<val<<" ";
+        }
+        cout<<endl;
+    }
+    return 0;
+}
