@@ -38,8 +38,13 @@ bool rightBoundary(Node* root,vector<int>&ans){
     vector<int>temp;
     Node* cur = root->right;
     while(cur){
-        if(isLeaf(cur)) ans.push_back(cur->data);
+        if(isLeaf(cur)) temp.push_back(cur->data);
         if(cur->right) cur = cur->right;
         else cur = cur->left;
     }
+    int len = temp.size();
+    for(int i=len-1;i>=0;i--){
+        ans.push_back(temp[i]);
+    }
 }
+
