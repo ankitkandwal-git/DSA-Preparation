@@ -48,3 +48,43 @@ bool rightBoundary(Node* root,vector<int>&ans){
     }
 }
 
+int main(){
+    int n;
+    cout<<"Enter the number of nodes in the binary tree: ";
+    cin>> n;
+    Node* root = NULL;
+    cout<<"Enter the values of the nodes in level order (use -1 for NULL): ";
+    queue<Node*> q;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        if(x==-1) continue;
+        Node* newNode = new Node(x);
+        if(root==NULL){
+            root = newNode;
+            q.push(root);
+        }
+        else{
+            Node* parent = q.front();
+            if(parent->left==NULL){
+                parent->left = newNode;
+                q.push(newNode);
+            }
+            else if(parent->right==NULL){
+                parent->right = newNode;
+                q.push(newNode);
+                q.pop();
+            }
+        }
+    }
+    int rootData = root->data;
+    vector<int>ans;
+    ans.push_back(rootData);
+    leftBoundary(root,ans);
+    isLeaves(root,ans);
+    rightBoundary(root,ans);
+    for(int x: ans){
+        cout<<x<<" ";
+    }
+    cout<<endl;
+}
