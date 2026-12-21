@@ -18,7 +18,7 @@ bool isLeaf(Node* root){
     return false;
 }
 
-bool leftBoundary(Node* root,vector<int>ans){
+bool leftBoundary(Node* root,vector<int>&ans){
     Node* cur = root->left;
     while(cur){
         if(!isLeaf(cur)) ans.push_back(cur->data);
@@ -27,14 +27,15 @@ bool leftBoundary(Node* root,vector<int>ans){
     }
 }
 
-bool isLeaves(Node* root,vector<int>ans){
+bool isLeaves(Node* root,vector<int>&ans){
     if(root==NULL) return;
     if(isLeaf(root)) ans.push_back(root->data);
     isLeaves(root->left,ans);
     isLeaves(root->right,ans);
 }
 
-bool rightBoundary(Node* root,vector<int>ans){
+bool rightBoundary(Node* root,vector<int>&ans){
+    vector<int>temp;
     Node* cur = root->right;
     while(cur){
         if(isLeaf(cur)) ans.push_back(cur->data);
