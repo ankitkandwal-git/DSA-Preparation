@@ -26,4 +26,8 @@ vector<vector<int>>VOT(Node* root){
         if(cur->left) q.push({cur->left,{row+1,col-1}});
         if(cur->right) q.push({cur->right,{row+1,col+1}});
     }
+    vector<vector<int>>ans;
+    for(auto i:m){
+        vector<int>temp;
+    }
 }
