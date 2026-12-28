@@ -32,3 +32,28 @@ vector<int>TOP(Node* root){
     }
     return ans;
 }
+int main(){
+    int nn;
+    cout<<"Enter the number of nodes in the binary tree: ";
+    cin>>nn;
+    Node* root = NULL;
+    cout<<"Enter the values of the nodes in level order (use -1 for NULL): ";
+    queue<Node*>q;
+    for(int i=0;i<nn;i++){
+        int x;
+        cin>>x;
+        if(x==-1){
+            q.push(NULL);
+            continue;
+        }
+        Node* newNode = new Node(x);
+        if(root==NULL) root = newNode;
+        q.push(newNode);
+    }
+    vector<int> result = TOP(root);
+    cout<<"Top view of the binary tree is: ";
+    for(int i : result){
+        cout<<i<<" ";
+    }
+    cout<<endl;
+}
