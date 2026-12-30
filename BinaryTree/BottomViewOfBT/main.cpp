@@ -14,6 +14,10 @@ class Node{
 };
 
 vector<int>Bottom(Node* root){
+    if(root == NULL){
+        return {};
+    }
+
     map<int,int>m;
     queue<pair<Node*,int>>q;
     q.push({root,0});
@@ -37,35 +41,41 @@ int main(){
     int n;
     cout<<"Enter the number of nodes in the binary tree: ";
     cin>>n;
-    Node* root = NULL;
+
+    vector<int> values(n);
     cout<<"Enter the values of the nodes (enter -1 for NULL): "<<endl;
     for(int i=0;i<n;i++){
-        int val;
-        cin>>val;
-        if(val==-1)continue;
-        if(root==NULL){
-            root = new Node(val);
-        }else{
-            Node* temp = root;
-            while(true){
-                if(val<temp->data){
-                    if(temp->left==NULL){
-                        temp->left = new Node(val);
-                        break;
-                    }else{
-                        temp = temp->left;
-                    }
-                }else{
-                    if(temp->right==NULL){
-                        temp->right = new Node(val);
-                        break;
-                    }else{
-                        temp = temp->right;
-                    }
-                }
-            }
-        }
+        cin>>values[i];
     }
+
+    Node* root = NULL;
+    if(n > 0 && values[0] != -1){
+        root = new Node(values[0]);
+    }
+
+    queue<Node*> q;
+    if(root != NULL){
+        q.push(root);
+    }
+
+    int i = 1;
+    while(!q.empty() && i<n){
+        Node* cur = q.front();
+        q.pop();
+
+        if(i<n && values[i] != -1){
+            cur->left = new Node(values[i]);
+            q.push(cur->left);
+        }
+        i++;
+
+        if(i<n && values[i] != -1){
+            cur->right = new Node(values[i]);
+            q.push(cur->right);
+        }
+        i++;
+    }
+
     vector<int> result = Bottom(root);
     cout<<"Bottom view of the binary tree is: ";
     for(int i=0;i<result.size();i++){
