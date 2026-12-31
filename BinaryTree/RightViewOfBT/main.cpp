@@ -31,3 +31,44 @@ vector<int>RightView(Node* root){
     }
     return ans;
 }
+
+int main(){
+    int n;
+    cout<<"Enter the number of nodes in the binary tree: ";
+    cin>>n;
+    Node* root = NULL;
+    cout<<"Enter the values of the nodes in level order (use -1 for NULL): ";
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        if(x==-1) continue;
+        if(root==NULL){
+            root = new Node(x);
+        }else{
+            queue<Node*>q;
+            q.push(root);
+            while(!q.empty()){
+                Node* cur = q.front();
+                q.pop();
+                if(cur->left==NULL){
+                    cur->left = new Node(x);
+                    break;
+                }else{
+                    q.push(cur->left);
+                }
+                if(cur->right==NULL){
+                    cur->right = new Node(x);
+                    break;
+                }else{
+                    q.push(cur->right);
+                }
+            }
+        }
+    }
+    vector<int> result = RightView(root);
+    cout<<"Right view of the binary tree: ";
+    for(int i=0;i<result.size();i++){
+        cout<<result[i]<<" ";
+    }
+    cout<<endl;
+}
