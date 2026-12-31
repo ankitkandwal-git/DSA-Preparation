@@ -12,3 +12,16 @@ class Node{
         right = NULL;
     }
 };
+
+vector<int>RightView(Node* root){
+    queue<Node*>q;
+    q.push(root);
+    vector<int>ans;
+    while(!q.empty()){
+        int len = q.size();
+        int temp;
+        for(int i=0;i<len;i++){
+
+        }
+    }
+}
