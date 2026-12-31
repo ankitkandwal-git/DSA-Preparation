@@ -27,5 +27,7 @@ vector<int>RightView(Node* root){
             if(cur->left) q.push(cur->left);
             if(cur->right)q.push(cur->right);
         }
+        ans.push_back(temp);
     }
+    return ans;
 }
