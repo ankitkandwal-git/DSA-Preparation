@@ -24,5 +24,10 @@ int sumOfLeaves(Node* root,bool& isValid){
     int rightTree = sumOfLeaves(root->right,isValid);
     if(root->data != leftTree+rightTree);
     return root->data + leftTree+rightTree;
+}
 
+bool checkTree(Node* root){
+    bool isValid  = true;
+    sumOfLeaves(root,isValid);
+    return isValid
 }
