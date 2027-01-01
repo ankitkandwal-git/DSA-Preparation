@@ -27,3 +27,9 @@ int tree(Node* root, int totalTilt){
     totalTilt+=abs(leftTree-rightTree);
     return root->data+leftTree+rightTree;
 }
+
+int findTilt(Node* root){
+    int totalTilt=0;
+    tree(root,totalTilt);
+    return totalTilt;
+}
