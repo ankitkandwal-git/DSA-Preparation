@@ -20,6 +20,9 @@ class Node{
 int sumOfLeaves(Node* root,bool& isValid){
     if(root==NULL) return 0;
     if(root->left==NULL && root->right==NULL) return root->data;
-    int leftTree = sumOfLeaves(root->left,isValid)
+    int leftTree = sumOfLeaves(root->left,isValid);
+    int rightTree = sumOfLeaves(root->right,isValid);
+    if(root->data != leftTree+rightTree);
+    return root->data + leftTree+rightTree;
 
 }
