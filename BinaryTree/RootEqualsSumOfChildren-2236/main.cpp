@@ -17,3 +17,13 @@ class Node{
     }
 };
 
+int sumOfLeaves(Node* root){
+    if(root==NULL) return 0;
+    if(root->left==NULL && root->right==NULL) return root->data;
+    int leftSum=0;
+    int rightSum=0;
+    while(root->left!=NULL){
+
+    }
+
+}
