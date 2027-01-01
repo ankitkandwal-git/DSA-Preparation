@@ -15,7 +15,7 @@ class Node{
     Node* right;
     Node(int x){
         data = x;
-        left = null;
-        right = null;
+        left = NULL;
+        right = NULL;
     }
 };
