@@ -33,3 +33,27 @@ int findTilt(Node* root){
     tree(root,totalTilt);
     return totalTilt;
 }
+
+int main(){
+    int n;
+    cout<<"Enter the number of nodes in the binary tree: ";
+    cin>>n;
+    Node* root = NULL;
+    cout<<"Enter the values of the nodes in level order (use -1 for NULL): ";
+    queue<Node*> q;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        if(x==-1){
+            q.push(NULL);
+            continue;
+        }
+        Node* newNode = new Node(x);
+        if(root==NULL){
+            root = newNode;
+        }
+        q.push(newNode);
+    }
+    cout<<"The tilt of the binary tree is: "<<findTilt(root)<<endl;
+    return 0;
+}
