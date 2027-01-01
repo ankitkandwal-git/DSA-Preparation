@@ -29,5 +29,22 @@ int sumOfLeaves(Node* root,bool& isValid){
 bool checkTree(Node* root){
     bool isValid  = true;
     sumOfLeaves(root,isValid);
-    return isValid
+    return isValid;
+}
+int main(){
+    int n;
+    cout<<"Enter the root node value: ";
+    cin>>n;
+    Node* root = new Node(n);
+    for(int i=0;i<2;i++){
+        int x;
+        cout<<"Enter the value of child node "<<i+1<<": ";
+        cin>>x;
+        Node* newNode = new Node(x);
+        if(i==0) root->left = newNode;
+        else root->right = newNode;
+    }
+    if(checkTree(root)) cout<<"Yes."<<endl;
+    else cout<<"No."<<endl;
+    return 0;
 }
