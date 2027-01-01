@@ -19,3 +19,11 @@ class Node{
         right = NULL;
     }
 };
+
+int tree(Node* root, int totalTilt){
+    if(root==NULL) return 0;
+    int leftTree = tree(root->left,totalTilt);
+    int rightTree = tree(root->left,totalTilt);
+    totalTilt+=abs(leftTree-rightTree);
+    return root->data+leftTree+rightTree;
+}
