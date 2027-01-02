@@ -21,3 +21,9 @@ int sumBT(Node* root){
     int rightTree = sumBT(root->right);
     return root->data + leftTree+rightTree;
 }
+
+int main(){
+    int n;
+    cout<<"Enter the size of BT: ";
+    cin>>n;
+}
