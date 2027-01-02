@@ -16,4 +16,8 @@ class Node{
 int sumBT(Node* root){
     int sum=0;
     if(root==NULL) return 0;
+    if(root->left==NULL && root->right==NULL) sum+=root->data;
+    int leftTree = sumBT(root->left);
+    int rightTree = sumBT(root->right);
+    return root->data + leftTree+rightTree;
 }
